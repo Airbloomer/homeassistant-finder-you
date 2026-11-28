@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install ruff
+      # Pinned: an unpinned ruff means a new formatter release can turn CI red
+      # with no change to this repository, which is what happened here.
+      - run: pip install ruff==0.17.6
       - run: ruff check custom_components/finder_you tests
       - run: ruff format --check custom_components/finder_you tests
 

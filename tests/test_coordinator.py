@@ -695,9 +695,7 @@ async def test_send_command_stamps_last_command_ts_on_noop(coord, monkeypatch):
 # ---- preemptive rehandshake on stale telemetry ----------------------------
 
 
-async def test_send_command_preemptively_rehandshakes_on_stale_telemetry(
-    coord, monkeypatch
-):
+async def test_send_command_preemptively_rehandshakes_on_stale_telemetry(coord, monkeypatch):
     """If the puck hasn't pushed telemetry for longer than
     PREEMPTIVE_HANDSHAKE_TELEMETRY_AGE when a command arrives, drop the
     client BEFORE the first send so the implicit reconnect re-runs the
@@ -758,9 +756,7 @@ async def test_send_command_skips_preemptive_when_telemetry_fresh(coord, monkeyp
     coord._drop_client.assert_not_awaited()
 
 
-async def test_send_command_treats_unknown_baseline_as_noop_when_gateway_fresh(
-    coord, monkeypatch
-):
+async def test_send_command_treats_unknown_baseline_as_noop_when_gateway_fresh(coord, monkeypatch):
     """A close on a shutter whose cached position is None must complete
     successfully (not raise GatewayOfflineError) when the gateway is
     otherwise healthy. Even though the live-client-reclaim path now
@@ -867,9 +863,7 @@ async def test_send_command_reclaims_inline_on_first_fast_path(coord, monkeypatc
     assert coord._unverified_send_count == 1
 
 
-async def test_send_command_inline_reclaim_skipped_when_retry_yields_evidence(
-    coord, monkeypatch
-):
+async def test_send_command_inline_reclaim_skipped_when_retry_yields_evidence(coord, monkeypatch):
     """When the in-line reclaim works (retry produces real motor
     evidence), the counter must be reset and no further reclaims
     should fire for this command. This is the happy path: takeover
@@ -940,9 +934,7 @@ async def test_real_motor_evidence_resets_unverified_counter(coord, monkeypatch)
     assert coord._unverified_send_count == 0
 
 
-async def test_baseline_matching_target_resets_unverified_counter(
-    coord, monkeypatch
-):
+async def test_baseline_matching_target_resets_unverified_counter(coord, monkeypatch):
     """The 'already at target' short-circuit means we observed the
     exact target value in cache — definitive proof the puck-to-cloud
     pipe is alive on our subscription. Reset the suspicion counter."""
@@ -964,9 +956,7 @@ async def test_baseline_matching_target_resets_unverified_counter(
     assert coord._unverified_send_count == 0
 
 
-async def test_send_command_skips_preemptive_with_no_telemetry_baseline(
-    coord, monkeypatch
-):
+async def test_send_command_skips_preemptive_with_no_telemetry_baseline(coord, monkeypatch):
     """Right after startup ``_last_telemetry_change_ts`` is None — we
     haven't observed any baseline yet. Treating that as 'infinitely
     stale' would force an unnecessary handshake on the very first
