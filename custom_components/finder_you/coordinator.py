@@ -379,8 +379,7 @@ class FinderYouCoordinator(DataUpdateCoordinator[dict]):
                 if attempt == MAX_SEND_ATTEMPTS - 1:
                     raise
                 _LOGGER.info(
-                    "gateway didn't reflect %s on attempt %d/%d; "
-                    "dropping client and retrying",
+                    "gateway didn't reflect %s on attempt %d/%d; dropping client and retrying",
                     shutter_uuid,
                     attempt + 1,
                     MAX_SEND_ATTEMPTS,
@@ -393,8 +392,7 @@ class FinderYouCoordinator(DataUpdateCoordinator[dict]):
                 and attempt + 1 < MAX_SEND_ATTEMPTS
             ):
                 _LOGGER.info(
-                    "%s succeeded only via fast-path; reclaiming live-client "
-                    "and retrying once",
+                    "%s succeeded only via fast-path; reclaiming live-client and retrying once",
                     shutter_uuid,
                 )
                 await self._drop_client()
